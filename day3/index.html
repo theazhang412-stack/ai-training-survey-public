@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 指定字符编码和视口设置，用于正确显示中文和响应式设计 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留学生社会支持与压力调查</title>
+    
+    <!-- CSS 样式，放在 <style> 标签中 -->
+    <style>
+        /* 重置所有元素的默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 设置整个页面的背景色和布局 - Apple 风格渐变 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f9f9fb 0%, #f0f0f5 100%);  /* 浅灰白色渐变 */
+            min-height: 100vh;  /* 确保页面高度至少是视口高度 */
+            display: flex;  /* 使用弹性布局 */
+            justify-content: center;  /* 水平居中 */
+            align-items: center;  /* 垂直居中 */
+            padding: 30px 20px;  /* 四周留出适中间距 */
+        }
+
+        /* 白色卡片容器的样式 - 精致小卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.95);  /* 半透明白色 */
+            border-radius: 18px;  /* 适中的圆角 */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);  /* 柔和的阴影 */
+            max-width: 560px;  /* 最大宽度控制 */
+            width: 100%;  /* 响应式宽度 */
+            padding: 40px 36px;  /* 精致的内边距 */
+            backdrop-filter: blur(10px);  /* 毛玻璃效果 */
+        }
+
+        /* 标题样式 - 精致 */
+        .card-title {
+            font-size: 28px;  /* 标题字号 */
+            color: #000;  /* 纯黑色 */
+            margin-bottom: 8px;  /* 下方间距 */
+            text-align: center;  /* 居中对齐 */
+            font-weight: 600;  /* 不要太粗 */
+            letter-spacing: -0.3px;  /* 字间距微调 */
+        }
+
+        /* 副标题样式 - 轻盈 */
+        .card-subtitle {
+            font-size: 15px;  /* 字号 */
+            color: #888;  /* 浅灰色文字 */
+            margin-bottom: 32px;  /* 适中的下方间距 */
+            text-align: center;  /* 居中对齐 */
+            line-height: 1.4;  /* 行高 */
+            font-weight: 400;  /* 正常字重 */
+        }
+
+        /* 表单组的容器样式 - 紧凑间距 */
+        .form-group {
+            margin-bottom: 22px;  /* 各组之间的间距 */
+        }
+
+        /* 标签（label）的样式 */
+        .form-group label {
+            display: block;  /* 独占一行 */
+            font-size: 15px;  /* 字号 */
+            color: #333;  /* 深灰色 */
+            margin-bottom: 8px;  /* 下方间距 */
+            font-weight: 500;  /* 半加粗 */
+            letter-spacing: 0.2px;  /* 微调字间距 */
+        }
+
+        /* 输入框和下拉菜单的统一样式 - Apple 风格 */
+        .form-group input,
+        .form-group select {
+            width: 100%;  /* 占满父元素宽度 */
+            height: 46px;  /* 控制高度 */
+            padding: 12px 14px;  /* 内部间距 */
+            background-color: #f5f5f7;  /* 浅灰背景 */
+            border: none;  /* 无边框 */
+            border-radius: 14px;  /* 圆角 */
+            font-size: 15px;  /* 字号 */
+            font-family: inherit;  /* 继承字体 */
+            color: #333;  /* 文字颜色 */
+            transition: all 0.3s ease;  /* 平滑过渡效果 */
+        }
+
+        /* 文本框的特殊样式 */
+        .form-group textarea {
+            width: 100%;  /* 占满父元素宽度 */
+            height: 110px;  /* 控制高度 */
+            padding: 12px 14px;  /* 内部间距 */
+            background-color: #f5f5f7;  /* 浅灰背景 */
+            border: none;  /* 无边框 */
+            border-radius: 14px;  /* 圆角 */
+            font-size: 15px;  /* 字号 */
+            font-family: inherit;  /* 继承字体 */
+            color: #333;  /* 文字颜色 */
+            resize: none;  /* 不允许调整大小 */
+            transition: all 0.3s ease;  /* 平滑过渡效果 */
+        }
+
+        /* 输入框获得焦点时的样式 */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;  /* 移除默认轮廓 */
+            background-color: #fff;  /* 白色背景 */
+            box-shadow: inset 0 0 0 1px #2d5016;  /* 内部边框 */
+        }
+
+        /* 提交按钮的样式 - Apple 风格 */
+        .btn-submit {
+            width: 100%;  /* 占满宽度 */
+            height: 48px;  /* 控制高度 */
+            padding: 0;  /* 不需要额外padding */
+            background: linear-gradient(135deg, #2d5016 0%, #1e3810 100%);  /* 森林绿色渐变 */
+            color: white;  /* 白色文字 */
+            border: none;  /* 无边框 */
+            border-radius: 14px;  /* 圆角 */
+            font-size: 15px;  /* 字号 */
+            font-weight: 600;  /* 加粗 */
+            cursor: pointer;  /* 鼠标变成手指 */
+            transition: all 0.3s ease;  /* 平滑过渡 */
+            margin-top: 16px;  /* 上方间距 */
+            display: flex;  /* 使用 flex 垂直居中 */
+            align-items: center;  /* 垂直居中 */
+            justify-content: center;  /* 水平居中 */
+        }
+
+        /* 按钮悬停效果 - 轻微上浮 */
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #1e3810 0%, #0f1f08 100%);  /* 更深的渐变 */
+            transform: translateY(-1px);  /* 轻微向上移动 */
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.15);  /* 轻微阴影 */
+        }
+
+        /* 按钮按下效果 */
+        .btn-submit:active {
+            transform: translateY(0);  /* 恢复原位置 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 白色卡片容器 -->
+    <div class="card">
+        <!-- 标题 -->
+        <h1 class="card-title">留学生社会支持与压力调查</h1>
+        <p class="card-subtitle">您的参与对我们的研究非常重要</p>
+
+        <!-- 表单开始 -->
+        <form id="surveyForm">
+            <!-- 姓名输入框 -->
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    placeholder="请输入您的姓名" 
+                    required
+                >
+            </div>
+
+            <!-- 国家下拉菜单 -->
+            <div class="form-group">
+                <label for="country">留学国家</label>
+                <select id="country" name="country" required>
+                    <option value="">-- 请选择 --</option>
+                    <option value="美国">美国</option>
+                    <option value="英国">英国</option>
+                    <option value="澳大利亚">澳大利亚</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+
+            <!-- 孤独频率下拉菜单 -->
+            <div class="form-group">
+                <label for="loneliness">您感到孤独的频率</label>
+                <select id="loneliness" name="loneliness" required>
+                    <option value="">-- 请选择 --</option>
+                    <option value="从不">从不</option>
+                    <option value="偶尔">偶尔</option>
+                    <option value="经常">经常</option>
+                    <option value="总是">总是</option>
+                </select>
+            </div>
+
+            <!-- 多行文本框（用于补充意见） -->
+            <div class="form-group">
+                <label for="comments">补充意见</label>
+                <textarea 
+                    id="comments" 
+                    name="comments" 
+                    placeholder="你有什么想对研究者说的补充想法吗？"
+                ></textarea>
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="submit" class="btn-submit">提交调查</button>
+        </form>
+    </div>
+
+    <!-- JavaScript 脚本 -->
+    <script>
+        // 获取表单元素
+        const form = document.getElementById('surveyForm');
+        const submitButton = form.querySelector('.btn-submit');
+
+        // 表单提交事件处理
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();  // 阻止默认提交行为
+
+            // 读取表单数据，并整理成后端需要的 JSON 格式
+            const formData = {
+                name: document.getElementById('name').value,
+                country: document.getElementById('country').value,
+                loneliness: document.getElementById('loneliness').value,
+                comment: document.getElementById('comments').value
+            };
+
+            submitButton.disabled = true;
+            submitButton.textContent = '提交中...';
+
+            try {
+                // 使用 fetch 向 FastAPI 后端发送 POST 请求
+                const response = await fetch('http://127.0.0.1:8000/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('提交失败，请稍后再试');
+                }
+
+                // 读取后端返回结果，确认请求已经成功发送
+                await response.json();
+                submitButton.textContent = '提交成功';
+                form.reset();
+            } catch (error) {
+                // 请求失败时在按钮上给出错误反馈
+                submitButton.textContent = '提交失败';
+                console.error(error);
+            } finally {
+                setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = '提交调查';
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
