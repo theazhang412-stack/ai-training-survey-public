@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Experience Optimizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro">
+        <p class="eyebrow">Resume AI Assistant</p>
+        <h1>实习经历优化器</h1>
+        <p class="subtitle">把口语化经历改写成专业英文简历表达，固定输出 3 条 STAR bullet。</p>
+      </section>
+
+      <section class="workspace" aria-label="optimizer workspace">
+        <form class="input-panel" id="optimizer-form">
+          <div class="field-group">
+            <label for="experience">原始经历</label>
+            <textarea
+              id="experience"
+              name="experience"
+              minlength="20"
+              maxlength="4000"
+              required
+              placeholder="例如：我在一家电商公司做运营实习，平时整理销售数据，做日报，还帮产品同学看用户反馈。"
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="target-role">目标岗位</label>
+              <input id="target-role" name="targetRole" type="text" placeholder="Business Analyst Intern" />
+            </div>
+
+            <div class="field-group">
+              <label for="tone">表达风格</label>
+              <select id="tone" name="tone">
+                <option value="professional">Professional</option>
+                <option value="impact-focused">Impact-focused</option>
+                <option value="consulting-style">Consulting-style</option>
+                <option value="concise">Concise</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submit-button">优化经历</button>
+            <button type="button" class="secondary-button" id="sample-button">填入示例</button>
+          </div>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>优化结果</h2>
+            </div>
+            <span class="status-pill" id="status-pill">Ready</span>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <p>结果会显示在这里。</p>
+          </div>
+
+          <div class="results" id="results"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
+
