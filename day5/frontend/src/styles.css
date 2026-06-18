@@ -287,22 +287,37 @@ button:disabled {
 }
 
 .history-header,
-.history-meta {
+.history-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
+.history-actions {
+  justify-content: flex-end;
+}
+
 .history-count {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 750;
+  white-space: nowrap;
+}
+
+.history-button {
+  min-height: 42px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.history-button:hover {
+  background: var(--primary-dark);
 }
 
 .history-list {
-  display: grid;
-  gap: 12px;
   margin-top: 20px;
 }
 
@@ -316,40 +331,50 @@ button:disabled {
   text-align: center;
 }
 
-.history-item {
+.history-table-wrap {
+  width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 18px;
 }
 
-.history-meta {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 750;
+.history-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
 }
 
-.history-content {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 24px;
-  margin-top: 14px;
-}
-
-.history-content p {
-  margin: 7px 0 0;
-  color: var(--text);
+.history-table th,
+.history-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
-.history-label {
-  color: var(--accent);
+.history-table th {
+  background: var(--panel-soft);
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 850;
 }
 
+.history-table th:first-child,
+.history-time {
+  width: 170px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .history-result {
   font-weight: 700;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 @media (max-width: 900px) {
@@ -361,9 +386,6 @@ button:disabled {
     min-height: 360px;
   }
 
-  .history-content {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 620px) {
@@ -386,7 +408,21 @@ button:disabled {
     display: grid;
   }
 
-  button {
+  .actions button {
     width: 100%;
+  }
+
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .history-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .history-button {
+    white-space: normal;
   }
 }

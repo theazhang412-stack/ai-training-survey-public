@@ -45,6 +45,7 @@ def optimize(
 
 
 @app.get("/api/history", response_model=list[InternshipHistoryRecord])
+@app.get("/history", response_model=list[InternshipHistoryRecord])
 def history(
     app_settings: Settings = Depends(get_settings),
 ) -> list[InternshipHistoryRecord]:

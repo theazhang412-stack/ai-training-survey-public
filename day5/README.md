@@ -67,7 +67,7 @@ python -m backend.scripts.init_db
 }
 ```
 
-`GET /api/history`
+`GET /history`（同时兼容 `GET /api/history`）
 
 返回 `internship_history` 表的全部记录，并按 `created_at` 倒序排列：
 

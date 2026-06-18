@@ -9,6 +9,7 @@ const resultsContainer = document.querySelector("#results");
 const emptyState = document.querySelector("#empty-state");
 const historyList = document.querySelector("#history-list");
 const historyCount = document.querySelector("#history-count");
+const historyButton = document.querySelector("#history-button");
 
 const sampleText =
   "我在一家跨境电商公司做运营实习，主要负责整理店铺销售数据和用户反馈，每天做日报给主管，也会和产品同学沟通哪些问题比较影响转化，后来帮团队把反馈分类方式改了一下，大家看问题更快。";
@@ -69,33 +70,48 @@ function renderHistory(records) {
     return;
   }
 
-  historyList.innerHTML = records
+  const rows = records
     .map(
       (record) => `
-        <article class="history-item">
-          <div class="history-meta">
-            <span>#${record.id}</span>
+        <tr>
+          <td class="history-time">
             <time datetime="${escapeHtml(record.created_at)}">${escapeHtml(formatDate(record.created_at))}</time>
-          </div>
-          <div class="history-content">
-            <div>
-              <span class="history-label">中文原话</span>
-              <p>${escapeHtml(record.raw_text)}</p>
-            </div>
-            <div>
-              <span class="history-label">英文结果</span>
-              <p class="history-result">${escapeHtml(record.ai_result)}</p>
-            </div>
-          </div>
-        </article>
+          </td>
+          <td>${escapeHtml(record.raw_text)}</td>
+          <td class="history-result">${escapeHtml(record.ai_result)}</td>
+        </tr>
       `,
     )
     .join("");
+
+  historyList.innerHTML = `
+    <div class="history-table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th scope="col">优化时间</th>
+            <th scope="col">中文原话</th>
+            <th scope="col">AI 英文结果</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
 }
 
 async function loadHistory() {
+  historyButton.disabled = true;
+  historyButton.textContent = "加载中...";
+  historyCount.textContent = "加载中";
+  historyList.innerHTML = '<p class="history-state">正在读取 PostgreSQL 记录...</p>';
+
   try {
-    const response = await fetch("/api/history");
+    const historyUrl =
+      window.location.hostname === "localhost"
+        ? "http://localhost:8000/history"
+        : "/history";
+    const response = await fetch(historyUrl);
     const payload = await response.json();
 
     if (!response.ok) {
@@ -104,7 +120,11 @@ async function loadHistory() {
 
     renderHistory(payload);
   } catch (error) {
+    historyCount.textContent = "加载失败";
     historyList.innerHTML = `<p class="history-state error-message">${escapeHtml(error.message)}</p>`;
+  } finally {
+    historyButton.disabled = false;
+    historyButton.textContent = "查看历史实习优化记录";
   }
 }
 
@@ -148,4 +168,4 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-loadHistory();
+historyButton.addEventListener("click", loadHistory);
