@@ -14,5 +14,7 @@ services:
         value: auto
       - key: OPENAI_MODEL
         value: gpt-4.1-mini
+      - key: DATABASE_URL
+        sync: false
       - key: ALLOWED_ORIGINS
         value: https://internship-experience-optimizer.onrender.com

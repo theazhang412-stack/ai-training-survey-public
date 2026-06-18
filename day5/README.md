@@ -45,6 +45,16 @@ uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
 
 打开 `http://localhost:8000`。
 
+## PostgreSQL Initialization
+
+在 `.env` 中配置 `DATABASE_URL`，然后执行：
+
+```bash
+python -m backend.scripts.init_db
+```
+
+脚本会创建 `internship_history` 表，并自动插入一条测试数据。数据库地址只从环境变量读取，不应硬编码或提交到 Git。
+
 ## API
 
 `POST /api/optimize`
@@ -55,6 +65,21 @@ uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
   "target_role": "Business Analyst Intern",
   "tone": "impact-focused"
 }
+```
+
+`GET /api/history`
+
+返回 `internship_history` 表的全部记录，并按 `created_at` 倒序排列：
+
+```json
+[
+  {
+    "id": 1,
+    "raw_text": "中文原话",
+    "ai_result": "English result",
+    "created_at": "2026-06-18T10:30:00Z"
+  }
+]
 ```
 
 返回固定 3 条优化结果：

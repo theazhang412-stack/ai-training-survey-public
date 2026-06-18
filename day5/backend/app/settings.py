@@ -14,6 +14,7 @@ class Settings:
     openai_base_url: str | None
     openai_api_mode: str
     openai_model: str
+    database_url: str | None
     allowed_origins: list[str]
     frontend_dir: Path
 
@@ -22,6 +23,7 @@ class Settings:
         self.openai_base_url = os.getenv("OPENAI_BASE_URL") or None
         self.openai_api_mode = os.getenv("OPENAI_API_MODE", "auto").lower()
         self.openai_model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+        self.database_url = os.getenv("DATABASE_URL") or None
         origins = os.getenv(
             "ALLOWED_ORIGINS",
             "http://localhost:8000,http://127.0.0.1:8000",

@@ -4,7 +4,8 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from backend.app.schemas import OptimizeRequest, OptimizeResponse
+from backend.app.schemas import InternshipHistoryRecord, OptimizeRequest, OptimizeResponse
+from backend.app.services.history import get_internship_history
 from backend.app.services.openai_optimizer import optimize_experience
 from backend.app.settings import Settings, get_settings
 
@@ -43,7 +44,13 @@ def optimize(
     )
 
 
+@app.get("/api/history", response_model=list[InternshipHistoryRecord])
+def history(
+    app_settings: Settings = Depends(get_settings),
+) -> list[InternshipHistoryRecord]:
+    return get_internship_history(app_settings)
+
+
 frontend_dir = Path(settings.frontend_dir)
 if frontend_dir.exists():
     app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
-
